@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunshine Properties AI Chatbot — Interactive Documentation</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/atom-one-dark.min.css">
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/typescript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/sql.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/json.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --accent2: #0369a1;
+    --code-bg: #1e293b;
+    --sidebar-w: 280px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #121a2b;
+    --surface-2: #17233a;
+    --border: #223049;
+    --text: #e6edf7;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-soft: #3a2a0f;
+    --accent2: #38bdf8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1220;
+      --surface: #121a2b;
+      --surface-2: #17233a;
+      --border: #223049;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: #3a2a0f;
+      --accent2: #38bdf8;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  a { color: var(--accent2); }
+
+  code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+  code:not(pre code) {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.85em;
+  }
+  pre {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  pre code { background: none; border: none; padding: 0; color: #e6edf3; }
+
+  /* Layout */
+  .app { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px 14px 40px;
+  }
+  .sidebar-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6px 16px;
+  }
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .theme-toggle {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;
+  }
+
+  .search-box {
+    width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13px; margin-bottom: 14px;
+  }
+  .search-box::placeholder { color: var(--muted); }
+
+  .nav-group { margin-bottom: 4px; }
+  .nav-group-title {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); padding: 10px 8px 4px; font-weight: 600;
+  }
+  .nav-link {
+    display: block; padding: 6px 8px; border-radius: 6px; font-size: 13px;
+    color: var(--text); text-decoration: none; cursor: pointer;
+  }
+  .nav-link:hover { background: var(--surface-2); }
+  .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav-link.hidden-by-search { display: none; }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 100px;
+  }
+
+  .page-title {
+    font-size: 30px; font-weight: 800; margin: 0 0 6px;
+  }
+  .page-sub { color: var(--muted); font-size: 15px; margin: 0 0 32px; }
+
+  section.doc-section { margin-bottom: 48px; scroll-margin-top: 20px; }
+  section.doc-section h2 {
+    font-size: 21px; font-weight: 700; margin: 0 0 14px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  section.doc-section h3 { font-size: 16px; font-weight: 700; margin: 22px 0 8px; }
+  section.doc-section p { color: var(--text); }
+  section.doc-section ul, section.doc-section ol { padding-left: 22px; }
+  section.doc-section li { margin-bottom: 4px; }
+
+  .callout {
+    border-radius: 10px; padding: 14px 16px; margin: 16px 0;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .callout.warn { border-color: #f59e0b55; background: var(--accent-soft); }
+  .callout-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+
+  details.expand {
+    border: 1px solid var(--border); border-radius: 10px; margin: 12px 0;
+    background: var(--surface); overflow: hidden;
+  }
+  details.expand summary {
+    cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 13.5px;
+    background: var(--surface-2); list-style: none; display: flex; align-items: center; gap: 8px;
+  }
+  details.expand summary::-webkit-details-marker { display: none; }
+  details.expand summary::before { content: '▸'; transition: transform 0.15s; color: var(--accent); }
+  details.expand[open] summary::before { transform: rotate(90deg); }
+  details.expand .expand-body { padding: 14px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; }
+
+  .mermaid { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 16px 0; }
+
+  .file-tree {
+    background: var(--code-bg); color: #cbd5e1; border-radius: 10px; padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; overflow-x: auto;
+  }
+
+  .toc-note { font-size: 12px; color: var(--muted); margin-top: -6px; margin-bottom: 20px; }
+
+  @media (max-width: 860px) {
+    .sidebar { position: fixed; left: -100%; z-index: 50; width: 82vw; transition: left 0.2s; box-shadow: 0 0 40px rgba(0,0,0,0.3); }
+    .sidebar.open { left: 0; }
+    .content { padding: 60px 18px 80px; }
+    .mobile-toggle {
+      position: fixed; top: 12px; left: 12px; z-index: 60;
+      background: var(--accent); color: #1e1409; border: none; border-radius: 8px;
+      padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+  }
+  @media (min-width: 861px) { .mobile-toggle { display: none; } }
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" id="mobileToggle">☰ Menu</button>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand"><span class="dot"></span> Sunshine AI Docs</div>
+      <button class="theme-toggle" id="themeToggle">Theme</button>
+    </div>
+    <input class="search-box" id="searchBox" type="text" placeholder="Search docs...">
+
+    <div class="nav-group">
+      <div class="nav-group-title">Introduction</div>
+      <a class="nav-link" data-target="welcome">Welcome &amp; Stack</a>
+      <a class="nav-link" data-target="architecture">Architecture Overview</a>
+      <a class="nav-link" data-target="why-not-mcp">Why Not MCP</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">RAG Fundamentals</div>
+      <a class="nav-link" data-target="rag-101">RAG Explained (Beginner)</a>
+      <a class="nav-link" data-target="data-flow">Indexing vs Query Time</a>
+      <a class="nav-link" data-target="database">Database Schema</a>
+      <a class="nav-link" data-target="chunking">Chunking Strategy</a>
+      <a class="nav-link" data-target="prompting">Prompt Engineering</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Code Tour</div>
+      <a class="nav-link" data-target="backend-tour">Backend Walkthrough</a>
+      <a class="nav-link" data-target="frontend-tour">Frontend Walkthrough</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">How-To Guides</div>
+      <a class="nav-link" data-target="add-content">Add a Property / FAQ</a>
+      <a class="nav-link" data-target="reindex">Re-Index the Knowledge Base</a>
+      <a class="nav-link" data-target="swap-models">Swap AI Models</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Operations</div>
+      <a class="nav-link" data-target="errors">Error Handling</a>
+      <a class="nav-link" data-target="deployment">Deployment</a>
+      <a class="nav-link" data-target="scaling">Scaling</a>
+      <a class="nav-link" data-target="security">Security</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Setup</div>
+      <a class="nav-link" data-target="supabase-setup">Supabase Setup Walkthrough</a>
+      <a class="nav-link" data-target="faq">Troubleshooting FAQ</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <h1 class="page-title">Sunshine Properties AI Chatbot</h1>
+    <p class="page-sub">A from-scratch, production-style walkthrough of a Retrieval-Augmented Generation (RAG) chatbot — written so you can rebuild it without needing any of this explained to you twice.</p>
+
+    <!-- ================= WELCOME ================= -->
+    <section class="doc-section" id="welcome">
+      <h2>Welcome &amp; Tech Stack</h2>
+      <p>This project is a simulation of an AI customer-support chatbot for "Sunshine Properties," a fictional Philippine real estate developer. It is not a real company — but everything about how it's built (the RAG pipeline, the database design, the prompt engineering, the error handling) is written the way a real engineering team would build it.</p>
+
+      <table>
+        <tr><th>Layer</th><th>Technology</th><th>Why</th></tr>
+        <tr><td>Frontend</td><td>React + TypeScript + Vite + Tailwind</td><td>Fast dev loop, strict typing catches API-shape mismatches at compile time, Tailwind keeps a single-page chat UI's styling contained without a CSS file sprawl.</td></tr>
+        <tr><td>Backend</td><td>Python + FastAPI</td><td>Async-native, automatic OpenAPI docs, Pydantic gives free request/response validation — a natural fit for an I/O-bound app that's mostly waiting on OpenAI and Postgres.</td></tr>
+        <tr><td>Database</td><td>Supabase Postgres + pgvector</td><td>One database for both relational data (conversations, messages) and vector search (knowledge base embeddings) — no separate vector database service to run and keep in sync.</td></tr>
+        <tr><td>AI</td><td>OpenAI (gpt-4o-mini + text-embedding-3-small)</td><td>Cheap enough for a learning project's iteration loop, capable enough to demonstrate real grounding/anti-hallucination behavior.</td></tr>
+      </table>
+    </section>
+
+    <!-- ================= ARCHITECTURE ================= -->
+    <section class="doc-section" id="architecture">
+      <h2>Architecture Overview</h2>
+      <p>Three independent pieces talk to each other over plain HTTP: a React SPA, a FastAPI backend, and two external services (OpenAI and Supabase). The backend is the only thing that talks to OpenAI or the database — the frontend never sees an API key.</p>
+      <div class="mermaid">
+graph LR
+  Browser["Browser<br/>(React SPA)"] -->|HTTPS JSON| API["FastAPI Backend"]
+  API --> ChatService["ChatService"]
+  ChatService --> ConvService["ConversationService"]
+  ChatService --> RetrievalService["RetrievalService"]
+  ChatService --> OpenAIClient["OpenAIClient"]
+  RetrievalService --> EmbeddingService["EmbeddingService"]
+  EmbeddingService --> OpenAIClient
+  ConvService --> DB[("Supabase<br/>Postgres + pgvector")]
+  RetrievalService --> DB
+  OpenAIClient --> OpenAI["OpenAI API"]
+      </div>
+      <p>Note the direction of every arrow: <code>ChatService</code> is the only thing that calls the other services — it is a pure orchestrator with no direct database or OpenAI calls of its own. This is a deliberate boundary (see <a href="#backend-tour">Backend Walkthrough</a>).</p>
+    </section>
+
+    <!-- ================= WHY NOT MCP ================= -->
+    <section class="doc-section" id="why-not-mcp">
+      <h2>Why Not MCP?</h2>
+      <div class="callout warn">
+        <div class="callout-title">Explicit architecture decision</div>
+        The original project brief asked: use MCP (Model Context Protocol) if it's the right architecture here, otherwise explain why not. This section is that explanation.
+      </div>
+      <p>MCP solves a specific problem: letting <em>multiple different AI clients</em> (Claude Desktop, IDE agents, other orchestrators) discover and call a shared set of tools/resources through a standardized protocol, without each client needing custom integration code. Its value comes from <strong>decoupling who calls a capability from who provides it.</strong></p>
+      <p>This project has exactly:</p>
+      <ul>
+        <li>One backend (FastAPI) that owns the entire request lifecycle</li>
+        <li>One frontend that only ever talks to that one backend</li>
+        <li>One knowledge base, with one internal consumer of its retrieval capability</li>
+        <li>No external agent or third-party AI client that needs to discover "search Sunshine Properties' knowledge base" as a tool</li>
+      </ul>
+      <p>Introducing MCP here would mean running an MCP server, defining a <code>search_knowledge_base</code> tool, and having the FastAPI backend act as an MCP <em>client to itself</em> — an extra process and protocol hop with zero decoupling benefit, since there's only ever one caller and one implementation. Instead, retrieval is a plain internal dependency: <code>RetrievalService</code> is constructed once at startup and called directly by <code>ChatService</code> via a normal async function call.</p>
+      <p><strong>When would MCP make sense for a project like this?</strong> If Sunshine Properties' knowledge base needed to be queryable from multiple independent AI surfaces — say, an internal Slack bot built by a different team, a Claude Desktop integration for staff, and this public chatbot — then exposing retrieval as an MCP server would let all three consume it without duplicating integration code. That's not this project's situation.</p>
+    </section>
+
+    <!-- ================= RAG 101 ================= -->
+    <section class="doc-section" id="rag-101">
+      <h2>RAG Explained (Beginner Level)</h2>
+      <p>Assume no prior AI knowledge. Here's the problem RAG solves and how it solves it.</p>
+
+      <h3>The problem: LLMs don't know your data</h3>
+      <p>GPT-4o-mini has never seen Sunshine Properties' price list. If you ask it "how much is a 2-bedroom unit at Horizon Heights Condominium," it will either say it doesn't know, or — worse — confidently invent a plausible-sounding number. Neither is acceptable for a company chatbot quoting real prices.</p>
+
+      <h3>The naive fix, and why it doesn't scale</h3>
+      <p>You could paste your entire knowledge base into every prompt. For a handful of documents this "works," but it breaks down fast:</p>
+      <ul>
+        <li><strong>Cost</strong> — every request pays for every token of your entire knowledge base, even for a one-line question.</li>
+        <li><strong>Context limits</strong> — models have a maximum input size. A real company's knowledge base (hundreds of properties, policies, FAQs) will eventually exceed it.</li>
+        <li><strong>Signal dilution</strong> — the more irrelevant text you stuff into a prompt, the harder it is for the model to focus on what actually answers the question.</li>
+      </ul>
+
+      <h3>The RAG fix</h3>
+      <p>Retrieval-Augmented Generation means: <em>don't send everything — send only the pieces relevant to this specific question</em>, fetched at request time from a searchable store. The word "Retrieval" refers to fetching those pieces; "Augmented Generation" means the model's answer is generated using that retrieved material as extra context, rather than from its own training data alone.</p>
+
+      <h3>What's an embedding?</h3>
+      <p>An embedding is a list of numbers (a vector) that represents the <em>meaning</em> of a piece of text. Two pieces of text with similar meaning get vectors that are close together in that numeric space, even if they don't share any exact words. "How much is a 2BR condo?" and "2-Bedroom Unit pricing" end up close together in embedding space, even though they share almost no vocabulary. This project uses OpenAI's <code>text-embedding-3-small</code> model, which turns any text into a 1536-number vector.</p>
+
+      <h3>What's vector search?</h3>
+      <p>Once every chunk of your knowledge base has an embedding, answering "what's relevant to this question" becomes a math problem: embed the question the same way, then find which stored chunks have the closest vectors. "Closest" is measured with <strong>cosine similarity</strong> — a score from -1 to 1 (in practice, usually 0 to 1 for this kind of text) measuring how similarly two vectors point in space, regardless of their length. pgvector (a Postgres extension) does this comparison directly in SQL using the <code>&lt;=&gt;</code> operator, which computes cosine <em>distance</em> (so lower = more similar; this project converts it to a similarity score with <code>1 - distance</code>).</p>
+
+      <h3>Putting it together</h3>
+      <ol>
+        <li><strong>Offline, once (or whenever content changes):</strong> chunk your documents, embed each chunk, store the embeddings.</li>
+        <li><strong>Online, every request:</strong> embed the user's question, find the closest-matching stored chunks, insert those chunks into the prompt, then ask the model to answer using only that material.</li>
+      </ol>
+      <p>This is exactly what <a href="#data-flow">the next section</a> diagrams concretely for this codebase.</p>
+    </section>
+
+    <!-- ================= DATA FLOW ================= -->
+    <section class="doc-section" id="data-flow">
+      <h2>Data Flow: Indexing Time vs Query Time</h2>
+      <p>These are two completely separate code paths that never run in the same request. Indexing is a manual CLI script you run when content changes; query time is what happens on every chat message.</p>
+
+      <h3>Indexing time (offline, manual)</h3>
+      <div class="mermaid">
+sequenceDiagram
+  participant Script as index_knowledge_base.py
+  participant Loader as document_loader.py
+  participant Chunker as chunking.py
+  participant Embed as EmbeddingService
+  participant OpenAI as OpenAI Embeddings API
+  participant DB as Supabase (pgvector)
+
+  Script->>Loader: discover + parse *.md files
+  Loader-->>Script: LoadedDocument list
+  Script->>Chunker: chunk_document() per file
+  Chunker-->>Script: Chunk list (heading-split + overlap)
+  Script->>Embed: embed_batch(chunk texts)
+  Embed->>OpenAI: POST /embeddings (batched)
+  OpenAI-->>Embed: vectors
+  Script->>DB: delete old chunks for source_path
+  Script->>DB: insert new chunks + embeddings
+      </div>
+
+      <h3>Query time (every chat message)</h3>
+      <div class="mermaid">
+sequenceDiagram
+  participant User as Browser
+  participant API as FastAPI /api/chat
+  participant Chat as ChatService
+  participant Conv as ConversationService
+  participant Retr as RetrievalService
+  participant Embed as EmbeddingService
+  participant DB as Supabase (pgvector)
+  participant AI as OpenAI Chat API
+
+  User->>API: POST message + session_id
+  API->>Chat: handle_message()
+  Chat->>Conv: get_or_create() + get_history()
+  Chat->>Retr: retrieve(user_message)
+  Retr->>Embed: embed_query()
+  Embed->>DB: (via OpenAI) get query vector
+  Retr->>DB: ORDER BY embedding <=> query LIMIT k
+  DB-->>Retr: top-k chunks + similarity
+  Retr-->>Chat: RetrievedChunk list
+  Chat->>Chat: build_messages(context + history + question)
+  Chat->>AI: chat.completions.create()
+  AI-->>Chat: reply
+  Chat->>Conv: save_turn()
+  Chat-->>API: reply + sources
+  API-->>User: JSON response
+      </div>
+      <p>Retrieval runs on <strong>every</strong> user turn, not just the first message in a conversation — a user might ask about financing, then switch to asking about a completely different property, and each question needs its own fresh retrieval.</p>
+    </section>
+
+    <!-- ================= DATABASE ================= -->
+    <section class="doc-section" id="database">
+      <h2>Database Schema</h2>
+      <div class="mermaid">
+erDiagram
+  knowledge_base_documents {
+    uuid id PK
+    text source_path
+    text category
+    text title
+    text section_heading
+    int chunk_index
+    text content
+    int token_count
+    vector embedding "1536 dims"
+    jsonb metadata
+  }
+  conversations {
+    uuid id PK
+    text session_id UK
+    timestamptz created_at
+  }
+  messages {
+    uuid id PK
+    uuid conversation_id FK
+    text role
+    text content
+    uuid_array retrieved_chunk_ids
+    timestamptz created_at
+  }
+  conversations ||--o{ messages : "has many"
+      </div>
+      <p><code>knowledge_base_documents</code> holds one row <em>per chunk</em>, not per source file — a single markdown file typically produces several rows. <code>messages.retrieved_chunk_ids</code> is not a foreign key constraint; it's a traceability array recording which chunks informed a given reply, kept even if those chunks are later deleted or re-indexed.</p>
+
+      <h3>HNSW vs IVFFlat</h3>
+      <p>pgvector supports two approximate-nearest-neighbor index types. This project uses <strong>HNSW</strong>:</p>
+      <table>
+        <tr><th>Index</th><th>Behavior</th><th>Best for</th></tr>
+        <tr><td>HNSW</td><td>Graph-based, strong recall immediately, no training step, higher memory per entry</td><td>Small-to-medium collections (this project: ~150-300 chunks) where you want good results with zero tuning</td></tr>
+        <tr><td>IVFFlat</td><td>Cluster-based, needs a representative number of rows to build good clusters ("lists"), faster to build at very large scale, needs periodic REINDEX as data grows</td><td>Large collections (100K+ rows) where memory footprint matters more than out-of-the-box recall</td></tr>
+      </table>
+      <p>If this knowledge base ever grew into the tens of thousands of chunks, migrating to IVFFlat (with a tuned <code>lists</code> parameter, roughly <code>sqrt(row_count)</code>) would be the next scaling step.</p>
+
+      <details class="expand">
+        <summary>View full schema.sql</summary>
+        <div class="expand-body">
+          <pre><code class="language-sql">create extension if not exists vector;
+
+create table knowledge_base_documents (
+    id              uuid primary key default gen_random_uuid(),
+    source_path     text not null,
+    category        text not null,
+    title           text not null,
+    section_heading text,
+    chunk_index     integer not null,
+    content         text not null,
+    token_count     integer not null,
+    embedding       vector(1536) not null,
+    metadata        jsonb not null default '{}'::jsonb,
+    created_at      timestamptz not null default now(),
+    updated_at      timestamptz not null default now(),
+    unique (source_path, chunk_index)
+);
+
+create index idx_kb_documents_embedding_hnsw
+    on knowledge_base_documents
+    using hnsw (embedding vector_cosine_ops)
+    with (m = 16, ef_construction = 64);
+
+create table conversations (
+    id          uuid primary key default gen_random_uuid(),
+    session_id  text not null unique,
+    created_at  timestamptz not null default now()
+);
+
+create table messages (
+    id                   uuid primary key default gen_random_uuid(),
+    conversation_id      uuid not null references conversations(id) on delete cascade,
+    role                 text not null check (role in ('user', 'assistant')),
+    content              text not null,
+    retrieved_chunk_ids  uuid[] not null default '{}',
+    created_at           timestamptz not null default now()
+);</code></pre>
+          <p>Full file with all indexes: <code>backend/app/db/schema.sql</code></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= CHUNKING ================= -->
+    <section class="doc-section" id="chunking">
+      <h2>Chunking Strategy</h2>
+      <p>Every knowledge base file is plain Markdown with a small front-matter block, then a body using <code>##</code> headings as section boundaries:</p>
+      <pre><code class="language-text">category: properties
+title: Horizon Heights Condominium - Unit Types and Pricing
+metadata: {"property_id": "property_001", "property_type": "condo"}
+
+## Overview
+...
+
+## Unit Types and Pricing
+...
+
+## Construction Status
+...</code></pre>
+
+      <div class="mermaid">
+flowchart TD
+  A["Raw markdown file"] --> B["Split by ## heading"]
+  B --> C{"Section > 500 tokens?"}
+  C -->|Yes| D["Fixed-window split<br/>500 tokens, 75-token overlap"]
+  C -->|No| E{"Section < 40 tokens?"}
+  E -->|Yes| F["Merge into next section"]
+  E -->|No| G["Store as one chunk"]
+  D --> G
+  F --> B
+  G --> H["Chunk + token count + metadata"]
+      </div>
+
+      <h3>Why heading-based splitting first?</h3>
+      <p>A <code>##</code> section is usually a self-contained semantic unit — "Payment Terms" for a property stays intact as one chunk, rather than being arbitrarily cut in half by a fixed character count. This means a retrieved chunk almost always contains a <em>complete</em> answer to a question about that topic, not half of one.</p>
+
+      <h3>Why the fixed-window fallback?</h3>
+      <p>Some sections (e.g. a long FAQ list) are naturally larger than a single chunk should be. Splitting them into overlapping windows (75-token overlap, about 15%) prevents a sentence that answers the user's question from being orphaned exactly at a chunk boundary — the overlap means it likely appears fully in at least one of the two adjacent chunks.</p>
+
+      <h3>Why merge tiny sections?</h3>
+      <p>A heading with one short line under it (e.g. a one-sentence subsection) makes a nearly useless standalone embedding — there's not enough text for the vector to carry meaningful signal. Merging it into the next section keeps embeddings meaningful.</p>
+      <p>See the implementation: <code>backend/app/rag/chunking.py</code>.</p>
+    </section>
+
+    <!-- ================= PROMPTING ================= -->
+    <section class="doc-section" id="prompting">
+      <h2>Prompt Engineering</h2>
+      <p>Prompts live entirely in <code>backend/app/prompts/</code>, separate from any service code, so they can be read, reviewed, and edited without touching application logic.</p>
+
+      <h3>The system prompt (backend/app/prompts/system_prompt.py)</h3>
+      <p>This defines "Maya," the assistant persona. Three things matter most about how it's written:</p>
+      <ul>
+        <li><strong>The grounding rule is repeated, not stated once.</strong> System prompts are probabilistic instructions, not hard constraints — a single mention is easy for a model to deprioritize under conversational pressure (e.g. a user insisting "just give me a rough number"). Stating the "only use CONTEXT, never invent numbers" rule multiple ways is a deliberate reliability technique.</li>
+        <li><strong>It gives a literal fallback sentence</strong> ("I couldn't find that information in our records...") instead of leaving the refusal phrasing to the model's improvisation — this keeps the failure-mode behavior consistent and testable.</li>
+        <li><strong>Format rules match the medium</strong> — no markdown tables (they render badly in a chat bubble), short replies, PHP currency formatting.</li>
+      </ul>
+
+      <h3>How the final prompt is assembled (backend/app/prompts/prompt_builder.py)</h3>
+      <p>Every request builds a fresh OpenAI message list:</p>
+      <ol>
+        <li><code>system</code> message = the static system prompt + a freshly-formatted CONTEXT block listing this turn's retrieved chunks, each tagged with its source title</li>
+        <li>Prior conversation turns, trimmed to fit a token budget (oldest turns dropped first if the conversation is long)</li>
+        <li>The current user message</li>
+      </ol>
+      <pre><code class="language-python">def build_messages(retrieved_chunks, history, user_message):
+    system_content = SYSTEM_PROMPT + "\n\n" + format_context_block(retrieved_chunks)
+    messages = [{"role": "system", "content": system_content}]
+    messages.extend(_trim_history(history))
+    messages.append({"role": "user", "content": user_message})
+    return messages</code></pre>
+      <p>Note that the CONTEXT block is rebuilt from scratch every turn based on that turn's retrieval results — it is not accumulated across the conversation, which keeps token usage bounded regardless of how long the chat gets.</p>
+    </section>
+
+    <!-- ================= BACKEND TOUR ================= -->
+    <section class="doc-section" id="backend-tour">
+      <h2>Backend Code Tour</h2>
+      <div class="file-tree">backend/app/
+├── main.py              # app factory, startup fail-fast checks, exception handlers
+├── config.py            # pydantic-settings: every env-driven value, nothing hardcoded
+├── logging_config.py    # structured JSON logging
+├── api/routes/           # chat.py, conversations.py, health.py — thin HTTP layer only
+├── schemas/              # Pydantic request/response models
+├── services/
+│   ├── chat_service.py        # orchestrator — the only thing that calls the others
+│   ├── retrieval_service.py   # embed query -&gt; pgvector search -&gt; filter by threshold
+│   ├── embedding_service.py   # batches calls to OpenAIClient.create_embeddings
+│   └── conversation_service.py# all reads/writes to conversations &amp; messages tables
+├── rag/
+│   ├── document_loader.py     # parses front-matter + body from markdown
+│   └── chunking.py            # heading split + overlap fallback
+├── clients/
+│   ├── openai_client.py       # THE only place the openai SDK is imported
+│   └── supabase_client.py     # THE only place raw SQL is written
+├── prompts/               # system_prompt.py, prompt_builder.py
+├── db/schema.sql          # full DDL
+└── core/exceptions.py     # every failure mode, one exception class each
+      </div>
+
+      <h3>Why one client class per external service?</h3>
+      <p><code>OpenAIClient</code> is the only file that imports the <code>openai</code> package. Every retry/backoff/timeout/error-mapping decision lives in exactly one place, so every caller (chat completions <em>and</em> embeddings, indexing script <em>and</em> live requests) gets identical, consistent error handling for free — a bug fix or tuning change in retry behavior only needs to happen once.</p>
+
+      <h3>Why no ORM?</h3>
+      <p><code>supabase_client.py</code> uses <code>asyncpg</code> with raw, parameterized SQL rather than SQLAlchemy or another ORM. The whole point of this project is to make the pgvector <code>&lt;=&gt;</code> cosine-distance query visible and teachable — an ORM abstraction would hide exactly the SQL that matters most here. All queries are parameterized (<code>$1</code>, <code>$2</code>...) to prevent SQL injection.</p>
+
+      <h3>ChatService orchestration (excerpt)</h3>
+      <pre><code class="language-python">class ChatService:
+    def __init__(self, conversation_service, retrieval_service, openai_client):
+        self._conversation_service = conversation_service
+        self._retrieval_service = retrieval_service
+        self._openai_client = openai_client
+        # No database or OpenAI client of its own -- everything goes through
+        # these three collaborators.
+
+    async def handle_message(self, session_id: str, user_message: str) -> ChatResult:
+        conversation_id = await self._conversation_service.get_or_create(session_id)
+        history = await self._conversation_service.get_history(conversation_id)
+        retrieved_chunks = await self._retrieval_service.retrieve(user_message)
+        messages = build_messages(retrieved_chunks, history, user_message)
+        reply = await self._openai_client.chat_completion(messages)
+        await self._conversation_service.save_turn(...)
+        return ChatResult(reply=reply, ...)</code></pre>
+    </section>
+
+    <!-- ================= FRONTEND TOUR ================= -->
+    <section class="doc-section" id="frontend-tour">
+      <h2>Frontend Code Tour</h2>
+      <div class="file-tree">frontend/src/
+├── App.tsx                        # renders ChatWindow, centers it on the page
+├── features/chat/
+│   ├── components/
+│   │   ├── ChatWindow.tsx          # layout shell: header + MessageList + MessageInput
+│   │   ├── MessageList.tsx         # scrollable area, auto-scroll-to-bottom
+│   │   ├── MessageBubble.tsx       # single message, styled by role
+│   │   ├── MessageInput.tsx        # auto-grow textarea, Enter-to-send
+│   │   └── TypingIndicator.tsx     # animated dots while waiting for a reply
+│   ├── hooks/useChat.ts            # all state: messages, session id, sending, errors
+│   ├── services/chatService.ts     # typed fetch wrapper around the backend API
+│   └── types/chat.types.ts         # mirrors backend Pydantic schemas exactly
+└── shared/
+    ├── lib/session.ts              # crypto.randomUUID() persisted to localStorage
+    └── types/api.types.ts          # ApiError class for typed error handling
+      </div>
+      <h3>Why a dedicated <code>useChat</code> hook instead of state in the component?</h3>
+      <p>Keeping all state and API-calling logic in a hook means <code>ChatWindow.tsx</code> and its children stay pure presentation — they receive data and callbacks as props and render them. This is what "keep business logic out of components" means in practice: the hook is the business logic, the components are the view.</p>
+      <h3>Session identity without authentication</h3>
+      <p>There is no login. Instead, <code>shared/lib/session.ts</code> generates a UUID once with <code>crypto.randomUUID()</code> and persists it to <code>localStorage</code>. Every request includes this ID; the backend uses it purely to group messages into a conversation thread — it is <strong>not</strong> a security credential (see <a href="#security">Security Considerations</a>).</p>
+    </section>
+
+    <!-- ================= ADD CONTENT ================= -->
+    <section class="doc-section" id="add-content">
+      <h2>How to Add a New Property or FAQ</h2>
+      <ol>
+        <li>Create a new markdown file under the right category folder, e.g. <code>data/knowledge_base/properties/property_008_new_project.md</code>.</li>
+        <li>Add the required front-matter block at the top (all three fields are mandatory):
+          <pre><code class="language-text">category: properties
+title: My New Project - Unit Types and Pricing
+metadata: {"property_id": "property_008", "property_type": "condo", "location": "..."}</code></pre>
+        </li>
+        <li>Write the body using <code>##</code> headings for each logical section (Overview, Pricing, Amenities, etc.) — write it the way you'd want a chunk of text to stand alone and fully answer a question about that section.</li>
+        <li>Re-run the indexing script (see <a href="#reindex">next section</a>) so the new content gets embedded and becomes searchable.</li>
+        <li>Ask the chatbot a question about the new content to verify it's retrievable.</li>
+      </ol>
+      <div class="callout">
+        <div class="callout-title">No placeholder content</div>
+        Write real, specific numbers and details, not "TBD" or "Sample Price" — vague content produces vague, unhelpful embeddings and answers.
+      </div>
+    </section>
+
+    <!-- ================= REINDEX ================= -->
+    <section class="doc-section" id="reindex">
+      <h2>How to Re-Index the Knowledge Base</h2>
+      <p>Run this any time you add, edit, or delete a file under <code>data/knowledge_base/</code>:</p>
+      <pre><code class="language-bash">cd backend
+python scripts/index_knowledge_base.py --dry-run   # preview: chunk counts, token totals, est. cost
+python scripts/index_knowledge_base.py              # actually embeds and writes to Supabase</code></pre>
+      <p>The script is <strong>idempotent</strong>: for every source file it processes, it first deletes all existing chunks with that <code>source_path</code>, then inserts fresh ones. Running it twice in a row with no content changes produces the same final row count both times — nothing accumulates or duplicates.</p>
+      <p>If you delete or rename a markdown file, note that the script only re-indexes files it can currently see on disk. Rows belonging to a file that no longer exists are <strong>not</strong> automatically removed — the script only replaces chunks for files it processes. To fully remove a deleted property or FAQ, delete its rows manually in the Supabase Table Editor (filter <code>knowledge_base_documents</code> by <code>source_path</code>).</p>
+    </section>
+
+    <!-- ================= SWAP MODELS ================= -->
+    <section class="doc-section" id="swap-models">
+      <h2>How to Swap AI Models</h2>
+      <p>Every model name is read from <code>backend/.env</code>, never hardcoded in service code:</p>
+      <pre><code class="language-bash">OPENAI_CHAT_MODEL=gpt-4o-mini          # change to gpt-4o, gpt-4.1, etc.
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+OPENAI_EMBEDDING_DIMENSIONS=1536</code></pre>
+      <div class="callout warn">
+        <div class="callout-title">Changing the chat model</div>
+        Just update <code>OPENAI_CHAT_MODEL</code> and restart the backend. No other changes needed — <code>OpenAIClient</code> and <code>ChatService</code> read the model name from config.
+      </div>
+      <div class="callout warn">
+        <div class="callout-title">Changing the embedding model (bigger change)</div>
+        The <code>embedding vector(1536)</code> column dimensionality is tied to <code>text-embedding-3-small</code>'s output size. Switching to a model with a different dimensionality (e.g. <code>text-embedding-3-large</code> at 3072) requires: (1) updating <code>OPENAI_EMBEDDING_DIMENSIONS</code>, (2) altering the <code>embedding</code> column and the HNSW index in Supabase to the new dimension, and (3) fully re-running the indexing script, since old and new embeddings are not comparable to each other.
+      </div>
+    </section>
+
+    <!-- ================= ERRORS ================= -->
+    <section class="doc-section" id="errors">
+      <h2>Error Handling &amp; Resilience</h2>
+      <table>
+        <tr><th>Failure</th><th>Behavior</th></tr>
+        <tr><td>Missing <code>OPENAI_API_KEY</code></td><td>App refuses to start (fail fast at startup, not at first request)</td></tr>
+        <tr><td>Missing <code>SUPABASE_DB_URL</code></td><td>App refuses to start</td></tr>
+        <tr><td>OpenAI rate limit</td><td>Automatic retry with exponential backoff (3 attempts), then a 503 with a user-safe message</td></tr>
+        <tr><td>OpenAI network/timeout error</td><td>Retried, then 503</td></tr>
+        <tr><td>OpenAI returns empty/malformed response</td><td>502, logged with the raw response for debugging</td></tr>
+        <tr><td>Knowledge base has zero rows (not yet indexed)</td><td>200 response with a graceful "can't find that yet" reply, logged as a warning — distinguished from a real error</td></tr>
+        <tr><td>Malformed knowledge base markdown file (indexing time)</td><td>That file is skipped with a logged error; the rest of the indexing run continues</td></tr>
+        <tr><td>User message too long</td><td>413, rejected before any OpenAI call is made</td></tr>
+      </table>
+      <p>Every custom exception maps to exactly one HTTP status and a user-safe message (see <code>backend/app/core/exceptions.py</code>). Internal details (stack traces, raw provider errors) are always logged server-side and never sent to the client.</p>
+    </section>
+
+    <!-- ================= DEPLOYMENT ================= -->
+    <section class="doc-section" id="deployment">
+      <h2>Deployment Considerations</h2>
+      <ul>
+        <li><strong>Frontend:</strong> static build (<code>npm run build</code>) deployable to Vercel, Netlify, or Cloudflare Pages. Set <code>VITE_API_BASE_URL</code> to the deployed backend URL at build time.</li>
+        <li><strong>Backend:</strong> any host that runs a long-lived ASGI process (Render, Fly.io, Railway). Set all backend env vars as platform secrets — never commit <code>.env</code>.</li>
+        <li><strong>Database:</strong> Supabase's hosted Postgres already is production infrastructure; move from the free tier to a paid tier for guaranteed resources as traffic grows.</li>
+        <li><strong>CORS:</strong> update <code>CORS_ALLOWED_ORIGINS</code> to the real deployed frontend domain — the default only allows <code>localhost:5173</code>.</li>
+      </ul>
+    </section>
+
+    <!-- ================= SCALING ================= -->
+    <section class="doc-section" id="scaling">
+      <h2>Scaling Considerations</h2>
+      <ul>
+        <li><strong>Vector index:</strong> migrate from HNSW to a tuned IVFFlat index once the knowledge base grows past roughly 10-50K chunks (see <a href="#database">Database Schema</a>).</li>
+        <li><strong>Connection pooling:</strong> <code>asyncpg</code>'s pool is currently sized small (1-5 connections) for a demo; increase <code>max_size</code> and consider Supabase's pooled connection string (PgBouncer) under real concurrent load.</li>
+        <li><strong>Caching retrieval:</strong> identical or near-identical questions ("what's the price of X") could cache their retrieval results for a short TTL to cut OpenAI embedding calls under high traffic.</li>
+        <li><strong>Rate limiting:</strong> there is currently no per-user rate limit on <code>/api/chat</code> — add one (e.g. by session ID or IP) before any public deployment to prevent cost abuse.</li>
+      </ul>
+    </section>
+
+    <!-- ================= SECURITY ================= -->
+    <section class="doc-section" id="security">
+      <h2>Security Considerations</h2>
+      <ul>
+        <li><strong>No real authentication:</strong> the "session ID" is a client-generated UUID in <code>localStorage</code>, used only to group chat messages — it proves nothing about identity and should never be treated as an auth token. A real production deployment would need actual authentication before exposing anything sensitive tied to a session.</li>
+        <li><strong>API keys never reach the browser:</strong> the OpenAI key and database connection string live only in backend environment variables; the frontend only ever talks to the backend's own API.</li>
+        <li><strong>SQL injection:</strong> all database queries use parameterized placeholders (<code>$1</code>, <code>$2</code>...) via <code>asyncpg</code> — user input is never string-concatenated into SQL.</li>
+        <li><strong>CORS:</strong> restricted to an explicit allow-list of origins via config, not wildcarded.</li>
+        <li><strong>Input limits:</strong> user messages are capped at 2000 characters at the API schema level and 500 tokens at the service level, preventing pathologically large requests.</li>
+      </ul>
+    </section>
+
+    <!-- ================= SUPABASE SETUP ================= -->
+    <section class="doc-section" id="supabase-setup">
+      <h2>Full Supabase Setup Walkthrough</h2>
+      <ol>
+        <li>Go to <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> and sign in (GitHub login is fastest).</li>
+        <li>Click <strong>New Project</strong>. Pick an organization, name the project (e.g. "sunshine-properties"), choose a region close to you, and set a strong database password — save it somewhere, you'll need it for the connection string.</li>
+        <li>Wait for provisioning to finish (usually under two minutes).</li>
+        <li>In the left sidebar, open <strong>SQL Editor → New query</strong>.</li>
+        <li>Copy the entire contents of <code>backend/app/db/schema.sql</code> from this repo, paste it in, and click <strong>Run</strong>. This enables the <code>vector</code> extension and creates all three tables plus indexes.</li>
+        <li>Verify: in the left sidebar, open <strong>Table Editor</strong> — you should see <code>knowledge_base_documents</code>, <code>conversations</code>, and <code>messages</code>.</li>
+        <li>Go to <strong>Project Settings → Database → Connection string</strong>, select the <strong>URI</strong> tab, and copy it. Replace the <code>[YOUR-PASSWORD]</code> placeholder with the password from step 2.</li>
+        <li>Paste that full string into <code>backend/.env</code> as <code>SUPABASE_DB_URL</code>.</li>
+      </ol>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="doc-section" id="faq">
+      <h2>Troubleshooting FAQ</h2>
+      <details class="expand">
+        <summary>The backend won't start / crashes immediately</summary>
+        <div class="expand-body"><p>Check the terminal output — the app deliberately fails fast if <code>OPENAI_API_KEY</code> or <code>SUPABASE_DB_URL</code> are missing or empty in <code>backend/.env</code>. Confirm the file exists (copied from <code>.env.example</code>) and both values are filled in.</p></div>
+      </details>
+      <details class="expand">
+        <summary>The chatbot always says it can't find any information</summary>
+        <div class="expand-body"><p>The knowledge base almost certainly hasn't been indexed yet. Run <code>python scripts/index_knowledge_base.py</code> from the <code>backend/</code> directory, then check <code>knowledge_base_documents</code> in Supabase's Table Editor to confirm rows exist.</p></div>
+      </details>
+      <details class="expand">
+        <summary>CORS errors in the browser console</summary>
+        <div class="expand-body"><p>Confirm <code>CORS_ALLOWED_ORIGINS</code> in <code>backend/.env</code> includes the exact origin your frontend is running on (e.g. <code>http://localhost:5173</code>), and restart the backend after changing it.</p></div>
+      </details>
+      <details class="expand">
+        <summary>Indexing script fails with an OpenAI error</summary>
+        <div class="expand-body"><p>Confirm your OpenAI account has billing enabled — a valid-looking key with no billing set up will fail on the first embeddings call. Also check you haven't hit an organization-level rate limit if running immediately after account creation.</p></div>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Theme handling
+  const themeToggle = document.getElementById('themeToggle');
+  function applyStoredTheme() {
+    const stored = localStorage.getItem('docs-theme');
+    if (stored) document.documentElement.setAttribute('data-theme', stored);
+  }
+  applyStoredTheme();
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('docs-theme', next);
+    renderMermaid();
+  });
+
+  // Mermaid init (re-render on theme change so diagram colors follow theme)
+  function renderMermaid() {
+    const isDark = (document.documentElement.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' });
+    document.querySelectorAll('.mermaid').forEach((el, i) => {
+      if (!el.dataset.raw) el.dataset.raw = el.textContent;
+      el.removeAttribute('data-processed');
+      el.innerHTML = el.dataset.raw;
+    });
+    mermaid.run({ querySelector: '.mermaid' });
+  }
+  renderMermaid();
+
+  // Syntax highlighting
+  hljs.highlightAll();
+
+  // Sidebar nav: smooth scroll + active state
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+
+  const sections = Array.from(document.querySelectorAll('section.doc-section'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = navLinks.find(l => l.dataset.target === entry.target.id);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Search: filters nav links by matching section text content
+  const searchBox = document.getElementById('searchBox');
+  searchBox.addEventListener('input', () => {
+    const query = searchBox.value.trim().toLowerCase();
+    navLinks.forEach(link => {
+      if (!query) {
+        link.classList.remove('hidden-by-search');
+        return;
+      }
+      const target = document.getElementById(link.dataset.target);
+      const text = (target ? target.textContent : link.textContent).toLowerCase();
+      link.classList.toggle('hidden-by-search', !text.includes(query));
+    });
+  });
+
+  // Mobile sidebar toggle
+  document.getElementById('mobileToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

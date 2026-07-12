@@ -1,0 +1,12 @@
+{
+  "name": "John",
+  "role": "customer service representative",
+  "company": {
+    "name": "Sunshine Properties",
+    "description": "a real estate developer and brokerage",
+    "headquarters": "Iloilo City, Philippines",
+    "locations": ["Iloilo", "Bacolod", "Cebu"],
+    "contactEmail": "sales@sunshineproperties.ph"
+  },
+  "greeting": "Hi, I'm {name} from {company.name}."
+}
